@@ -15,15 +15,25 @@ let station = [
 ];
 
 let station2 = [
-  { id:10, position:"二", name:"上田希由翔", AVG:"0.243", HR:0 },
-  { id:5, position:"三", name:"安田尚憲", AVG:"0.257", HR:1.2 },
-  { id:57, position:"遊", name:"小川龍成", AVG:"0.256", HR:7.4 },
-  { id:99, position:"一", name:"ソト", AVG:"0.222", HR:18 },
-  { id:32, position:"捕", name:"佐藤都志也", AVG:"0.225", HR:28.3 },
-  { id:6, position:"右", name:"西川史礁", AVG:"0.290", HR:39.0 },
-  { id:1, position:"中", name:"藤原恭大", AVG:"0.253", HR:43.0 },
-  { id:51, position:"左", name:"山口航輝", AVG:"0.277", HR:43.0 },
-  { id:8, position:"DH", name:"中村奨吾", AVG:"--", HR:43.0 },
+  { id:10, position:"二", name:"上田希由翔", AVG:"0.243", HR:8 },
+  { id:5, position:"三", name:"安田尚憲", AVG:"0.257", HR:6 },
+  { id:57, position:"遊", name:"小川龍成", AVG:"0.256", HR:2 },
+  { id:99, position:"一", name:"ソト", AVG:"0.221", HR:17 },
+  { id:32, position:"捕", name:"佐藤都志也", AVG:"0.225", HR:18 },
+  { id:6, position:"右", name:"西川史礁", AVG:"0.290", HR:8 },
+  { id:1, position:"中", name:"藤原恭大", AVG:"0.253", HR:8 },
+  { id:51, position:"左", name:"山口航輝", AVG:"0.277", HR:38 },
+  { id:8, position:"二", name:"中村奨吾", AVG:"--", HR:"--" },
+  { id:65, position:"捕", name:"寺地隆成", AVG:"0.224", HR:5 },
+  { id:4, position:"遊", name:"友杉篤輝", AVG:"0.236", HR:0 },
+  { id:0, position:"中", name:"髙部瑛斗", AVG:"0.229", HR:0 },
+  { id:50, position:"左", name:"愛斗", AVG:"0.209", HR:1 },
+  { id:"00", position:"二", name:"池田来翔", AVG:"0.222", HR:0 },
+  { id:61, position:"右", name:"山本大斗", AVG:"0.201", HR:4 },
+  { id:27, position:"捕", name:"田村龍弘", AVG:"0.000", HR:0 },
+  { id:21, position:"投", name:"石川柊太", AVG:"0.000", HR:0 },
+  { id:23, position:"左", name:"石川慎吾", AVG:"0.121", HR:1 },
+  { id:39, position:"右", name:"井上広大", AVG:"0.182", HR:8 }
 ];
 
 
