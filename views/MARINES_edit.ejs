@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>選手データ編集</title>
+</head>
+<body>
+
+  <h2><%= data.name %> の編集</h2>
+
+  <form action="/MARINES/update/<%= id %>" method="POST">
+
+    <label>背番号</label><br>
+    <input type="number" name="id" value="<%= data.id %>" required><br><br>
+
+    <label>Pos.（ポジション）</label><br>
+    <input type="text" name="position" value="<%= data.position %>" required><br><br>
+
+    <label>名前</label><br>
+    <input type="text" name="name" value="<%= data.name %>" required><br><br>
+
+    <label>AVG（打率）</label><br>
+    <input type="text" name="AVG" value="<%= data.AVG %>" required><br><br>
+
+    <label>HR（本塁打）</label><br>
+    <input type="number" step="any" name="HR" value="<%= data.HR %>" required><br><br>
+
+    <button type="submit">変更を保存</button>
+
+  </form>
+
+  <br>
+  <a href="/MARINES/<%= id %>">詳細画面に戻る</a>
+
+</body>
+</html>

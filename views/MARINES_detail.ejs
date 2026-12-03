@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= data.name %></title>
+</head>
+<body>
+
+  <h2><%= data.name %> の詳細</h2>
+
+  <table border="1">
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>背番号</td><td><%= data.id %></td></tr>
+    <tr><td>Pos.</td><td><%= data.position %></td></tr>
+    <tr><td>名前</td><td><%= data.name %></td></tr>
+    <tr><td>AVG（打率）</td><td><%= data.AVG %></td></tr>
+    <tr><td>HR（本塁打）</td><td><%= data.HR %></td></tr>
+  </table>
+
+  <br>
+
+  <a href="/MARINES/edit/<%= id %>">
+    <button type="button">編集</button>
+  </a>
+
+  <form action="/MARINES/delete/<%= id %>" method="GET"
+        onsubmit="return confirm('この選手を削除しますか？');">
+    <button type="submit">選手を削除</button>
+  </form>
+
+  <br>
+  <a href="/MARINES">選手一覧に戻る</a>
+
+</body>
+</html>

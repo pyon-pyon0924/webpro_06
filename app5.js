@@ -15,27 +15,100 @@ let station = [
 ];
 
 let station2 = [
-  { id:10, code:"二", name:"上田希由翔", change:"0.243", passengers:403831, distance:0 },
-  { id:5, code:"三", name:"安田尚憲", change:"0.257", passengers:31071, distance:1.2 },
-  { id:57, code:"遊", name:"小川龍成", change:"0.256", passengers:67206, distance:7.4 },
-  { id:99, code:"一", name:"ソト", change:"0.222", passengers:76156,distance:18 },
-  { id:32, code:"捕", name:"佐藤都志也", change:"0.225", passengers:11655, distance:28.3 },
-  { id:6, code:"右", name:"西川史礁", change:"0.290", passengers:16602, distance:39.0 },
-  { id:1, code:"中", name:"藤原恭大", change:"0.253", passengers:31328, distance:43.0 },
-  { id:51, code:"左", name:"山口航輝", change:"0.277", passengers:31328, distance:43.0 },
-  { id:8, code:"DH", name:"中村奨吾", change:"--", passengers:31328, distance:43.0 },
+  { id:10, position:"二", name:"上田希由翔", AVG:"0.243", HR:0 },
+  { id:5, position:"三", name:"安田尚憲", AVG:"0.257", HR:1.2 },
+  { id:57, position:"遊", name:"小川龍成", AVG:"0.256", HR:7.4 },
+  { id:99, position:"一", name:"ソト", AVG:"0.222", HR:18 },
+  { id:32, position:"捕", name:"佐藤都志也", AVG:"0.225", HR:28.3 },
+  { id:6, position:"右", name:"西川史礁", AVG:"0.290", HR:39.0 },
+  { id:1, position:"中", name:"藤原恭大", AVG:"0.253", HR:43.0 },
+  { id:51, position:"左", name:"山口航輝", AVG:"0.277", HR:43.0 },
+  { id:8, position:"DH", name:"中村奨吾", AVG:"--", HR:43.0 },
 ];
 
-app.get("/keiyo2", (req, res) => {
+
+app.get("/MARINES", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
-  res.render('keiyo2', {data: station2} );
+  res.render('MARINES', {data: station2} );
 });
 
-app.get("/keiyo2/:number", (req, res) => {
+// 新規登録画面
+app.get("/MARINES/create", (req, res) => {
+  res.render("MARINES_new");
+});
+
+// 新規登録
+app.post("/MARINES", (req, res) => {
+  const newData = {
+    id: Number(req.body.id),
+    position: req.body.position,
+    name: req.body.name,
+    AVG: req.body.AVG,
+    HR: Number(req.body.HR)
+  };
+
+  station2.push(newData);
+
+  res.redirect("/MARINES");
+});
+
+app.get("/MARINES/:number", (req, res) => {
+  const number = Number(req.params.number);
+  const detail = station2[number];
+
+  res.render('MARINES_detail', {
+    id: number,
+    data: detail
+  });
+});
+
+app.get("/MARINES/edit/:number", (req, res) => {
+  const number = Number(req.params.number);
+  const detail = station2[number];
+
+  res.render('MARINES_edit', {
+    id: number,
+    data: detail
+  });
+});
+
+app.post("/MARINES/update/:number", (req, res) => {
+  const number = Number(req.params.number);
+
+  if (!Number.isInteger(number) || number < 0 || number >= station2.length) {
+    return res.status(404).send("選手が見つかりません");
+  }
+
+  station2[number].id = Number(req.body.id);
+  station2[number].position = req.body.position;
+  station2[number].name = req.body.name;
+  station2[number].AVG = req.body.AVG;
+  station2[number].HR = Number(req.body.HR);
+
+  res.redirect("/MARINES/" + number);
+});
+
+// Delete
+app.get("/MARINES/delete/:number", (req, res) => {
+  // 本来は削除の確認ページを表示する
+  // 本来は削除する番号が存在するか厳重にチェックする
   // 本来ならここにDBとのやり取りが入る
-  const number = req.params.number;
-  const detail = station2[ number ];
-  res.render('keiyo2_detail', {data: detail} );
+  station2.splice( req.params.number, 1 );
+  res.redirect('/MARINES' );
+});
+
+// Create
+app.post("/MARINES", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const id = station2.length + 1;
+  const code = req.body.code;
+  const name = req.body.name;
+  const change = req.body.change;
+  const passengers = req.body.passengers;
+  const distance = req.body.distance;
+  station2.push( { id: id, code: code, name: name, change: change, passengers: passengers, distance: distance } );
+  console.log( station2 );
+  res.render('MARINES', {data: station2} );
 });
 
 app.get("/keiyo_add", (req, res) => {

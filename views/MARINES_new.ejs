@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>選手登録</title>
+</head>
+<body>
+  <h2>選手の新規登録</h2>
+
+  <form action="/MARINES" method="POST">
+    <label>背番号</label><br>
+    <input type="number" name="id" required><br><br>
+
+    <label>Pos.</label><br>
+    <input type="text" name="position" required><br><br>
+
+    <label>名前</label><br>
+    <input type="text" name="name" required><br><br>
+
+    <label>AVG（打率）</label><br>
+    <input type="text" name="AVG" required><br><br>
+
+    <label>HR（本塁打）</label><br>
+    <input type="number" step="any" name="HR" required><br><br>
+
+    <button type="submit">登録</button>
+  </form>
+
+  <br>
+  <a href="/MARINES">選手一覧に戻る</a>
+</body>
+</html>

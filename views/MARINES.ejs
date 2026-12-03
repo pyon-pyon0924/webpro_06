@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>千葉ロッテマリーンズ</title>
+</head>
+<body>
+
+  <h2>千葉ロッテマリーンズ 選手一覧</h2>
+
+  <table>
+    <tr>
+      <th>背番号</th>
+      <th>Pos.</th>
+      <th>名前</th>
+    </tr>
+
+    <% let number = 0 %>
+    <% for (let row of data) { %>
+      <tr>
+        <td><%= row.id %></td>
+        <td><%= row.position %></td>
+        <td>
+          <a href="/MARINES/<%= number %>"><%= row.name %></a>
+        </td>
+      </tr>
+      <% number++ %>
+    <% } %>
+  </table>
+
+  <br>
+  <a href="/MARINES/create">選手を追加</a>
+
+</body>
+</html>
